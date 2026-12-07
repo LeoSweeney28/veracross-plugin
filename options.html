@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Grade Watcher settings</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px system-ui, sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 20px; } h2 { font-size: 14px; margin: 22px 0 8px; border-bottom: 1px solid #8884; padding-bottom: 4px; }
+  label { display: block; margin: 6px 0; } input[type=number] { width: 64px; } input[type=text] { width: 120px; }
+  button { cursor: pointer; padding: 5px 12px; margin-right: 8px; } #msg { color: #188038; margin-left: 8px; }
+  .hint { color: #888; font-size: 12px; }
+</style></head>
+<body>
+  <h1>Grade Watcher settings</h1>
+
+  <h2>Portal</h2>
+  <label>School path in the portal URL: <input type="text" id="slug"> <span class="hint">(portals.veracross.com/<b>bbhs</b>/student)</span></label>
+
+  <h2>Checking</h2>
+  <label>Check every <input type="number" id="intervalMin" min="5"> minutes during school hours (Mon–Fri 7am–4pm)</label>
+  <label><input type="checkbox" id="smart"> Check much less often outside school hours</label>
+  <label><input type="checkbox" id="minimized"> Use a minimized window instead of a background tab <span class="hint">(less visible; try the default if it misbehaves)</span></label>
+
+  <h2>Notifications</h2>
+  <label><input type="checkbox" id="notify"> Show desktop notifications</label>
+  <label>Only notify for grade changes of at least <input type="number" id="threshold" min="0" step="0.1"> %</label>
+  <label><input type="checkbox" id="digest"> Send one daily digest after <input type="number" id="digestHour" min="0" max="23"> :00 instead of separate alerts</label>
+  <label><input type="checkbox" id="quiet"> Quiet hours from <input type="number" id="quietStart" min="0" max="23"> :00 to <input type="number" id="quietEnd" min="0" max="23"> :00 (held until they end)</label>
+  <label><input type="checkbox" id="remind"> Remind me the evening before something is due</label>
+
+  <h2>Mute classes</h2>
+  <div id="classes" class="hint">Run a check first to list your classes.</div>
+
+  <h2>Data</h2>
+  <button id="export">Export CSV</button><button id="clear">Clear all saved data</button>
+  <p class="hint">Everything is stored locally in this browser. The extension only talks to veracross.com.</p>
+
+  <p><button id="save"><b>Save</b></button><span id="msg"></span></p>
+  <script src="options.js"></script>
+</body></html>
